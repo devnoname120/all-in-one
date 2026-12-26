@@ -2,7 +2,7 @@
 # Docker CLI is a requirement
 FROM docker:29.4.1-cli AS docker
 
-ARG CADDY_REMOTE_HOST_HASH=b21775afa730ffb52a24ddff310c8a6d1fd37276
+ARG CADDY_REMOTE_HOST_HASH=e80a9931765a8dbcbb47db415863387f0df0e1b3
 
 # Caddy is a requirement
 FROM caddy:2.11.2-builder-alpine AS caddy
@@ -51,7 +51,7 @@ RUN set -ex; \
     apk add --no-cache --virtual .build-deps \
         autoconf \
         build-base; \
-    pecl install APCu-5.1.28; \
+    pecl install APCu-5.2.0; \
     docker-php-ext-enable apcu; \
     { \
         echo 'apc.shm_size=32M'; \
